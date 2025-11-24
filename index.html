@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora IMC</title>
+</head>
+
+<body>
+    <form>
+        <label>Informe seu peso (kg):</label><br>
+        <input type="number" step="0.1" id="peso">
+        <p>
+
+            <label>Informe a sua altura (m):</label><br>
+            <input type="number" step="0.01" id="altura">
+        <p>
+
+            <button type="button" onclick="calcular()">Calcular</button>
+
+        <div id="resultado"></div>
+        <div id="classificacao"></div>
+    </form>
+
+    <script>
+        function calcular() {
+            const peso = parseFloat(document.getElementById('peso').value);
+            const altura = parseFloat(document.getElementById('altura').value);
+            const imc = peso / (altura * altura);
+            document.getElementById('resultado').innerHTML = "Seu IMC é " + imc.toFixed(2);
+
+            if (imc < 18.5) {
+                document.getElementById('classificacao').innerHTML =
+                    "<span style='color:#82c635;'>Você está abaixo do peso.</span>";
+            }
+            else if (imc < 25) {
+                document.getElementById('classificacao').innerHTML =
+                    "<span style='color:#82c635;'>Seu peso está normal.</span>";
+            }
+            else if (imc < 30) {
+                document.getElementById('classificacao').innerHTML =
+                    "<span style='color:#82c635;'>Você está com sobrepeso.</span>";
+            }
+            else {
+                document.getElementById('classificacao').innerHTML =
+                    "<span style='color:#82c635;'>Você está obeso.</span>";
+            }
+        }
+    </script>
+</body>
+
+</html>
